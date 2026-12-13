@@ -582,7 +582,7 @@ with tempfile.TemporaryDirectory() as temp:
     time.sleep(1)
     log_lines = [l for l in labels() if ' | ' in l]
     pl = shot('redesign-playlog.png')
-    pl_ref = Image.open(Path(__file__).resolve().parent.parent / 'app' / 'assets' / 'backgrounds' / 'ouswis_bg_stars_inner_1080p.webp').convert('RGB').resize(pl.size)
+    pl_ref = Image.open(Path(__file__).resolve().parent.parent / 'app' / 'assets' / 'backgrounds' / 'ouswis_bg_waves_inner_1080p.webp').convert('RGB').resize(pl.size)
     pl_off = [(q, pl.getpixel(q), pl_ref.getpixel(q)) for q in [(1890, 300), (1890, 700), (960, 1068), (960, 8), (30, 700)] if max(abs(p - r) for p, r in zip(pl.getpixel(q), pl_ref.getpixel(q))) > 28]
     assert len(pl_off) <= 1, 'The playback log must draw the dark inner wallpaper: ' + str(pl_off)
     note('PASS: the playback log page draws the dark inner wallpaper (%d spots off).' % len(pl_off))
@@ -1169,7 +1169,7 @@ with tempfile.TemporaryDirectory() as temp:
         front(activity)
         side_img = shot('final-side-' + str(i) + '-' + activity + '.png')
         if activity in ('LiveActivity', 'MatchesScreenActivity', 'UpdatesActivity', 'ChannelMapActivity', 'SectionOrderActivity', 'IptvActivity'):   # each inner screen's dark wallpaper: Live TV the desert, Matches the stadium, the rest (Updates included) the stars
-            wall_file = {'LiveActivity': 'ouswis_bg_desert_inner_1080p.webp', 'MatchesScreenActivity': 'ouswis_bg_stadium_inner_1080p.webp'}.get(activity, 'ouswis_bg_stars_inner_1080p.webp')
+            wall_file = {'LiveActivity': 'ouswis_bg_desert_inner_1080p.webp', 'MatchesScreenActivity': 'ouswis_bg_stadium_inner_1080p.webp'}.get(activity, 'ouswis_bg_waves_inner_1080p.webp')
             ref = Image.open(Path(__file__).resolve().parent.parent / 'app' / 'assets' / 'backgrounds' / wall_file).convert('RGB').resize(side_img.size)
             if activity == 'LiveActivity': ref = ImageOps.mirror(ref)   # Nov 21: Live TV's desert is mirrored, its moon on the left behind the preview
             sp = [(1890, 300), (1890, 700), (960, 1068), (960, 8), (30, 700)] if activity != 'UpdatesActivity' else [(1890, 300), (1890, 700), (960, 1068), (960, 8), (1890, 900)]
