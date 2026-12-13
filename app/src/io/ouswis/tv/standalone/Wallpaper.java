@@ -23,11 +23,11 @@ final class Wallpaper {
     private static Bitmap home,inner,cinema,stadium,desert;
 
     static synchronized Bitmap home(Context c,int w,int h){
-        if(home==null||home.getWidth()!=w||home.getHeight()!=h)home=load(c,"backgrounds/ouswis_bg_stars_1080p.webp",w,h);
+        if(home==null||home.getWidth()!=w||home.getHeight()!=h)home=load(c,"backgrounds/ouswis_bg_oasis_home_1080p.webp",w,h);
         return home;
     }
     static synchronized Bitmap inner(Context c,int w,int h){
-        if(inner==null||inner.getWidth()!=w||inner.getHeight()!=h)inner=load(c,"backgrounds/ouswis_bg_stars_inner_1080p.webp",w,h);
+        if(inner==null||inner.getWidth()!=w||inner.getHeight()!=h)inner=load(c,"backgrounds/ouswis_bg_waves_inner_1080p.webp",w,h);
         return inner;
     }
     /** Films and series: the screens and the pages. */
