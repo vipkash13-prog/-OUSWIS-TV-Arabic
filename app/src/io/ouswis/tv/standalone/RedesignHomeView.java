@@ -43,8 +43,8 @@ final class RedesignHomeView extends View {
     private final ExecutorService io=Executors.newSingleThreadExecutor();
     private final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG|Paint.FILTER_BITMAP_FLAG);
     private final Paint title=Design.text(Design.TEXT,30,Design.bold()),sub=Design.text(Design.MUTED,18,Design.regular()),
-            chip=Design.text(Design.TEXT,20,Design.regular()),section=Design.text(Design.MUTED,24,Design.regular()),
-            dateLine=Design.text(0xCCF4EFE4,21,Design.regular()),   // 14sp, 80 % opaque, a light shadow for legibility
+            chip=Design.text(Design.TEXT,20,Design.regular()),section=Design.text(Design.GOLD,24,Design.regular()),
+            dateLine=Design.text(0xE0F3E5AB,21,Design.regular()),   // 14sp, creamy beige, a light shadow for legibility
             clock=Design.text(Design.TEXT,100,Design.light()),ampm=Design.text(Design.MUTED,40,Design.light()),
             bold=Design.text(Design.TEXT,27,Design.bold()),goldText=Design.text(Design.GOLD,18,Design.regular()),
             badge=Design.text(0xFFFFFFFF,16,Design.bold()),muted=Design.text(Design.MUTED,19,Design.regular()),
@@ -110,7 +110,7 @@ final class RedesignHomeView extends View {
     private Paint tx(int color,float size,android.graphics.Typeface face){
         String key=color+":"+size+":"+System.identityHashCode(face);
         Paint t=texts.get(key);
-        if(t==null){t=Design.text(color,size,face);texts.put(key,t);}
+        if(t==null){t=Design.text(color,size,face);t.setShadowLayer(3f,0,1.5f,0x99000000);texts.put(key,t);}
         return t;
     }
     private int row=1;
@@ -234,7 +234,9 @@ final class RedesignHomeView extends View {
         super(c);this.host=host;
         setFocusable(true);setFocusableInTouchMode(true);
         setDefaultFocusHighlightEnabled(false);   // the system's translucent focus highlight (a veil over the whole view while it holds the focus) would lift the dark cards: the home draws its own ring
-        dateLine.setShadowLayer(3f,0,1.5f,0x99000000);
+        for(Paint tp:new Paint[]{title,sub,chip,section,dateLine,ampm,bold,goldText,muted,goldText15,programText,tag})
+            tp.setShadowLayer(3f,0,1.5f,0x99000000);
+        clock.setShadowLayer(4f,0,2f,0xB3000000);
         account=XtreamAccount.read(c);
         if(account!=null)live=new LiveData(c,account);
     }
@@ -440,8 +442,8 @@ final class RedesignHomeView extends View {
         if(hasVod){block(c,dy[2]);drawVod(c);unblock(c);}
         block(c,dy[3]);drawApps(c);unblock(c);
         block(c,dy[4]);drawShortcuts(c);unblock(c);
-        Design.right(c,"◀ ▶ ▲ ▼ للتنقل · OK للفتح",1848,1034,tx(0x73F4EFE4,18,Design.regular()));
-        Design.left(c,"الشاشة الرئيسية",72,1034,tx(0x73F4EFE4,18,Design.regular()));
+        Design.right(c,"◀ ▶ ▲ ▼ للتنقل · OK للفتح",1848,1034,tx(0xB3F3E5AB,18,Design.regular()));
+        Design.left(c,"الشاشة الرئيسية",72,1034,tx(0xB3F3E5AB,18,Design.regular()));
         c.restore();
     }
 
@@ -658,7 +660,7 @@ final class RedesignHomeView extends View {
         Design.right(c,"مباريات اليوم",1842,442,section);   // above the cards with room for the focused card, which grows
         goldText.setTextSize(20);
         boolean linkFocus=focus(2,Math.min(today.size(),4));
-        Design.left(c,"عرض الكل ←",78,440,linkFocus?tx(0xFFFFFFFF,22,Design.bold()):goldText);
+        Design.left(c,"عرض الكل ←",78,440,linkFocus?tx(Design.TEXT,22,Design.bold()):goldText);
         a11y.add(1500,420,1842,452,"مباريات اليوم",false,false);
         a11y.add(70,420,200,452,"عرض الكل",linkFocus,true);
         int n=Math.min(4,today.size());
@@ -691,10 +693,10 @@ final class RedesignHomeView extends View {
                 Design.liveBadge(c,cx,484,minute(m),15,p,badge);
                 Design.center(c,scoreText(m),cx,530,tx(Design.TEXT,38,Design.bold()));
             }else if(done){
-                if(m.awayScore.isEmpty()&&m.homeScore.isEmpty())Design.center(c,"انتهت",cx,526,tx(0x99F4EFE4,32,Design.bold()));   // no score known: the word alone, no dash
+                if(m.awayScore.isEmpty()&&m.homeScore.isEmpty())Design.center(c,"انتهت",cx,526,tx(0xB3F3E5AB,32,Design.bold()));   // no score known: the word alone, no dash
                 else{
                     Design.center(c,"انتهت",cx,486,tx(Design.MUTED,15,Design.regular()));
-                    Design.center(c,scoreText(m),cx,530,tx(0x99F4EFE4,38,Design.bold()));
+                    Design.center(c,scoreText(m),cx,530,tx(0xB3F3E5AB,38,Design.bold()));
                 }
             }else{
                 Design.center(c,"اليوم",cx,486,tx(Design.MUTED,15,Design.regular()));
@@ -790,7 +792,7 @@ final class RedesignHomeView extends View {
         int n=vodItems.size();
         boolean linkFocus=focus(3,n);
         goldText.setTextSize(20);
-        Design.left(c,"عرض الكل ←",78,16,linkFocus?tx(0xFFFFFFFF,22,Design.bold()):goldText);
+        Design.left(c,"عرض الكل ←",78,16,linkFocus?tx(Design.TEXT,22,Design.bold()):goldText);
         a11y.add(70,-6,200,26,"عرض الكل · الأفلام",linkFocus,n>0);
         if(n==0){   // not known yet: empty cards of the same size, nothing to focus
             for(int i=0;i<VOD_SLOTS;i++){
@@ -835,6 +837,8 @@ final class RedesignHomeView extends View {
     private void drawShortcuts(Canvas c){
         Paint lab=tx(Design.TEXT,23,Design.bold());
         layoutShortcuts(lab);
+        r.set(60,822,1859,905);
+        Design.fill(c,r,32,p,0x99000000);
         for(int i=0;i<SHORTCUT_LABELS.length;i++){
             float right=shortcutRight[i];
             r.set(right-shortcutWidth[i],828,right,904);RectF box=ring(r,focus(5,i));
