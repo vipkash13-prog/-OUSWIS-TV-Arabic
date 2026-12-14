@@ -77,7 +77,7 @@ def cinema_wall(img, what):
     """The films and series screens draw the cinema wallpaper, not the stars one: at the spots where the two files differ,
     the open background matches the cinema file."""
     ci = Image.open(WALLS / 'ouswis_bg_cinema_inner_1080p.webp').convert('RGB').resize(img.size)
-    st = Image.open(WALLS / 'ouswis_bg_stars_inner_1080p.webp').convert('RGB').resize(img.size)
+    st = Image.open(WALLS / 'ouswis_bg_waves_inner_1080p.webp').convert('RGB').resize(img.size)
     d = lambda a, b: max(abs(x - y) for x, y in zip(a, b))
     on_ci = on_st = 0
     for y in range(20, img.size[1], 40):

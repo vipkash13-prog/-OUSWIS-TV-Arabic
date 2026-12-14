@@ -12,7 +12,7 @@ from io import BytesIO
 from PIL import Image
 
 ADB=os.environ.get('ADB','adb'); PKG='io.ouswis.tv.standalone'
-WALL=Path(__file__).resolve().parent.parent/'app'/'assets'/'backgrounds'/'ouswis_bg_stars_1080p.webp'
+WALL=Path(__file__).resolve().parent.parent/'app'/'assets'/'backgrounds'/'ouswis_bg_oasis_home_1080p.webp'
 OUT=Path(sys.argv[1]); OUT.mkdir(parents=True,exist_ok=True)
 def adb(*args,binary=False):
     r=subprocess.run([ADB,*args],capture_output=True,check=True,timeout=90)
