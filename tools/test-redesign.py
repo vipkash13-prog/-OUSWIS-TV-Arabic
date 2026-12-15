@@ -430,7 +430,7 @@ with tempfile.TemporaryDirectory() as temp:
     hb = [[int(v) for v in re.findall(r'\d+', n.get('bounds'))] for n in tree().iter('node') if n.get('package') == PKG and n.get('focused') == 'true' and 'آخر قناة' in (n.get('text', '') + n.get('content-desc', ''))]
     assert hb and hb[0][3] - hb[0][1] >= 140 and hb[0][2] - hb[0][0] >= 1000, 'The focused node of the last-channel card must be the whole card: ' + str(hb)
     under = [img.getpixel((x, y)) for x in range(1380, 1560, 6) for y in range(412, 480, 4)]
-    assert sum(1 for px in under if min(px) >= 245) < 6, 'A white ring (an empty focus) shows under the last-channel card'
+    assert sum(1 for px in under if min(px) >= 245 or max(abs(c - g) for c, g in zip(px, (245, 199, 103))) <= 20) < 6, 'A focus ring (an empty focus) shows under the last-channel card'
     note('PASS: the focus ring is round the whole last-channel card ' + str(hb[0]) + ' and nothing is drawn under it.')
     time.sleep(2)
     plain = adb('shell', 'cat', folder + '/XtreamActivity.xml')
@@ -1115,8 +1115,8 @@ with tempfile.TemporaryDirectory() as temp:
     assert top[0] < 400, 'Recent Apps shows white cards: ' + str(top[0])
     focus0 = focused_label()
     assert focus0 and 'مسح الكل' not in focus0, 'The focus must start on an app card, not on مسح الكل: ' + focus0
-    ring = sum(1 for x in range(1300, 1900, 2) for y in range(280, 330, 2) if min(img.getpixel((x, y))) >= 250)
-    assert ring > 40, 'The focused card must have a white frame (white pixels around the first card: %d)' % ring
+    ring = sum(1 for x in range(1300, 1900, 2) for y in range(280, 330, 2) if max(abs(c - g) for c, g in zip(img.getpixel((x, y)), (245, 199, 103))) <= 20)
+    assert ring > 40, 'The focused card must have a warm gold frame (gold pixels around the first card: %d)' % ring
     # Round K3: the native focus moves across the cards themselves (not stuck on the button, not rotating them)
     keys('DPAD_LEFT', pause=0.8); moved = focused_label()
     assert moved and 'مسح الكل' not in moved and moved != focus0, 'Left must move the focus to the next card: %r -> %r' % (focus0, moved)
